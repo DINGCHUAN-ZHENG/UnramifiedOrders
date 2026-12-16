@@ -1,0 +1,17 @@
+{
+  ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+  ".github/workflows/verify.yml": "b79918970b5d9954bc1298a3a018458cf68fa96bdc7a58dfacd13330d9e49463",
+  ".gitignore": "71504aa145a3e74057c2f2eb5990c8c27b72084aa4733c2aa4d7d6b6bca1b32a",
+  "CITATION.cff": "5ed0d129a4c857cc77344e2c50ecc73fb9c73332716c36f93d5018b0ea36fdd5",
+  "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+  "README.md": "62ed03b5c2c41bb436054037699e21d231df47cbc58ec19225f87e665dc8f350",
+  "UnramifiedOrders.lean": "ce6d70625301224b5e2781f200f1a613ca6d514f25d15cdbd128860e0dbc4c7e",
+  "UnramifiedOrders/Local.lean": "65a324332399c95fba704a98df93e36d5c1b6054d8b6876a646cc019bb47a7ca",
+  "UnramifiedOrders/Squares.lean": "38a041f66108acd07396cc2628187e078e0421d6fec6385e948bc1dc85ce65ac",
+  "lake-manifest.json": "112267a4e89deef313d7a23c39aa14962260e29b2334f20bf2db4216fbe423be",
+  "lakefile.toml": "6f2d3910ed7fc3780a6129f35617d5d720e2faf811f710faf87a4a918710f143",
+  "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+  "scripts/Inspect.lean.in": "36e80ae9b2831ac6eebb43d43644d8c039de8957d7e91650797135a9df3fe27f",
+  "scripts/audit.py": "1061e3028f048a09071ea6890667a34456a06f0b1652781a17f4f780ecc20798",
+  "scripts/declarations.json": "ce79dfca555c99f2443a452bba4fbe89254576ced74feed25daefd6f41ed6ba9"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "UnramifiedOrders",
+  "version": "4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "modules": [
+    "UnramifiedOrders",
+    "UnramifiedOrders.Local",
+    "UnramifiedOrders.Squares"
+  ],
+  "core": [
+    "extended_order",
+    "even_ideal_order",
+    "ideal_square_descent",
+    "principal_square_descent",
+    "absolute_norm_square",
+    "positive_norm_square",
+    "Local.order_factor",
+    "Local.noetherian",
+    "Local.span_image",
+    "Local.regular_image",
+    "Local.domain",
+    "Local.dvr",
+    "Local.valuation_map",
+    "order_dvd",
+    "ideal_power_descent",
+    "map_power_iff",
+    "absolute_norm_power"
+  ],
+  "mutate": "ideal_power_descent"
+}

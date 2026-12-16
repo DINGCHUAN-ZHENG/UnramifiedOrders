@@ -1,0 +1,43 @@
+import LeanChecker
+
+open Lean
+
+-- Import only the package root at the private level. Check the constants
+-- actually loaded from its project modules, including generated auxiliaries.
+#eval do
+  let root := "@ROOT@".toName
+  withImportModules #[{module := root}] {} fun env => do
+    let kernel := env.toKernelEnv
+    let mut pending : Array Name := #[]
+    let mut owned : Std.HashSet Name := {}
+    for m in env.header.moduleNames, md in env.header.moduleData do
+      if root.isPrefixOf m then
+        let object ← IO.FS.realPath (← findOLean m)
+        let expected ← IO.FS.realPath (".lake/build/lib/lean/" ++ m.toString.replace "." "/" ++ ".olean")
+        unless object == expected do throw <| IO.userError s!"unexpected path {object}"
+        IO.println s!"MODULE {m} {md.constants.size}"
+        unless md.constNames == md.constants.map ConstantInfo.name do
+          throw <| IO.userError s!"inconsistent object {m}"
+        for ci in md.constants do
+          let n := ci.name
+          if owned.contains n then throw <| IO.userError s!"duplicate declaration {n}"
+          if ci.isPartial then throw <| IO.userError s!"partial declaration {n}"
+          if ci.isUnsafe then throw <| IO.userError s!"unsafe declaration {n}"
+          if let .axiomInfo _ := ci then throw <| IO.userError s!"local axiom {n}"
+          IO.println s!"OWNED {m} {n}"
+          owned := owned.insert n
+          pending := pending.push n
+    if pending.isEmpty then throw <| IO.userError "empty project"
+    let mut seen : Std.HashSet Name := {}
+    while let some n := pending.back? do
+      pending := pending.pop
+      unless seen.contains n do
+        seen := seen.insert n
+        let some ci := kernel.find? n | throw <| IO.userError s!"unresolved {n}"
+        if let .axiomInfo _ := ci then
+          IO.println s!"AXIOM {n}"
+          unless [`propext, `Classical.choice, `Quot.sound].contains n do
+            throw <| IO.userError s!"unexpected axiom {n}"
+        for dep in ci.getUsedConstantsAsSet do
+          unless seen.contains dep do pending := pending.push dep
+    IO.println s!"CLOSURE_OK {owned.size} {seen.size}"
